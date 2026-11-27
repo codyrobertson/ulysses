@@ -1,0 +1,26 @@
+{
+  "name": "@ulysses/compositional",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ulysses/spec": "workspace:*",
+    "@ulysses/kernel": "workspace:*",
+    "@ulysses/runtime": "workspace:*"
+  },
+  "devDependencies": {
+    "@ulysses/compiler": "workspace:*",
+    "@ulysses/domain-outbox": "workspace:*",
+    "@ulysses/domain-project-app": "workspace:*",
+    "effect": "^3.14.0",
+    "pg": "^8.13.3",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.4"
+  }
+}

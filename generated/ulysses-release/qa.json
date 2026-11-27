@@ -1,0 +1,252 @@
+{
+  "commandMatrix": [
+    {
+      "command": "buildPackage",
+      "expectedOutcomesToExercise": [
+        "Unauthorized",
+        "IdempotencyConflict",
+        "IdempotencyReplay",
+        "NotFound",
+        "VersionConflict",
+        "ConstraintViolation",
+        "Committed"
+      ],
+      "mode": "mutate",
+      "targetEntity": "ReleasePipeline"
+    },
+    {
+      "command": "editSource",
+      "expectedOutcomesToExercise": [
+        "Unauthorized",
+        "IdempotencyConflict",
+        "IdempotencyReplay",
+        "NotFound",
+        "VersionConflict",
+        "Committed"
+      ],
+      "mode": "mutate",
+      "targetEntity": "ReleasePipeline"
+    },
+    {
+      "command": "generateArtifacts",
+      "expectedOutcomesToExercise": [
+        "Unauthorized",
+        "IdempotencyConflict",
+        "IdempotencyReplay",
+        "NotFound",
+        "VersionConflict",
+        "ConstraintViolation",
+        "Committed"
+      ],
+      "mode": "mutate",
+      "targetEntity": "ReleasePipeline"
+    },
+    {
+      "command": "grantRelease",
+      "expectedOutcomesToExercise": [
+        "Unauthorized",
+        "IdempotencyConflict",
+        "IdempotencyReplay",
+        "NotFound",
+        "VersionConflict",
+        "InvalidTransition",
+        "ConstraintViolation",
+        "Committed"
+      ],
+      "mode": "mutate",
+      "targetEntity": "ReleasePipeline"
+    },
+    {
+      "command": "initPipeline",
+      "expectedOutcomesToExercise": [
+        "Unauthorized",
+        "IdempotencyConflict",
+        "IdempotencyReplay",
+        "ConstraintViolation",
+        "Committed"
+      ],
+      "mode": "create",
+      "targetEntity": "ReleasePipeline"
+    },
+    {
+      "command": "recordVerificationFail",
+      "expectedOutcomesToExercise": [
+        "Unauthorized",
+        "IdempotencyConflict",
+        "IdempotencyReplay",
+        "NotFound",
+        "VersionConflict",
+        "Committed"
+      ],
+      "mode": "mutate",
+      "targetEntity": "ReleasePipeline"
+    },
+    {
+      "command": "recordVerificationPass",
+      "expectedOutcomesToExercise": [
+        "Unauthorized",
+        "IdempotencyConflict",
+        "IdempotencyReplay",
+        "NotFound",
+        "VersionConflict",
+        "ConstraintViolation",
+        "Committed"
+      ],
+      "mode": "mutate",
+      "targetEntity": "ReleasePipeline"
+    }
+  ],
+  "domainName": "UlyssesRelease",
+  "domainVersion": "1.0.0",
+  "journeys": [
+    {
+      "description": "Proves source edits invalidate prior checks/packages, premature release is rejected, and valid re-verification grants release.",
+      "kind": "Journey",
+      "name": "MetaReleaseInvalidationAndGrant",
+      "steps": [
+        {
+          "actorId": "aaaaaaaa-0000-4000-8000-000000000001",
+          "actorOrgId": "00000000-0000-4000-8000-000000000001",
+          "actorRole": "maintainer",
+          "command": "initPipeline",
+          "expectedOutcome": "Committed",
+          "idempotencyKey": "meta-1",
+          "input": {
+            "checksRequired": 2,
+            "id": "10000000-0000-4000-8000-000000000001",
+            "orgId": "00000000-0000-4000-8000-000000000001",
+            "revisionId": "20000000-0000-4000-8000-000000000001",
+            "sourceDigest": "src_digest_v1"
+          },
+          "stepName": "init-pipeline"
+        },
+        {
+          "actorId": "aaaaaaaa-0000-4000-8000-000000000003",
+          "actorOrgId": "00000000-0000-4000-8000-000000000001",
+          "actorRole": "release_bot",
+          "command": "grantRelease",
+          "expectedOutcome": "ConstraintViolation",
+          "idempotencyKey": "meta-2",
+          "input": {
+            "expectedVersion": 1,
+            "id": "10000000-0000-4000-8000-000000000001"
+          },
+          "stepName": "reject-premature-release"
+        },
+        {
+          "actorId": "aaaaaaaa-0000-4000-8000-000000000001",
+          "actorOrgId": "00000000-0000-4000-8000-000000000001",
+          "actorRole": "maintainer",
+          "command": "generateArtifacts",
+          "expectedOutcome": "Committed",
+          "idempotencyKey": "meta-3",
+          "input": {
+            "artifactDigest": "art_digest_v1",
+            "expectedVersion": 1,
+            "id": "10000000-0000-4000-8000-000000000001"
+          },
+          "stepName": "generate-artifacts"
+        },
+        {
+          "actorId": "aaaaaaaa-0000-4000-8000-000000000002",
+          "actorOrgId": "00000000-0000-4000-8000-000000000001",
+          "actorRole": "verifier",
+          "command": "recordVerificationPass",
+          "expectedOutcome": "Committed",
+          "idempotencyKey": "meta-4",
+          "input": {
+            "evidenceDigest": "ev_digest_1",
+            "expectedVersion": 2,
+            "id": "10000000-0000-4000-8000-000000000001"
+          },
+          "stepName": "verifier-pass-1"
+        },
+        {
+          "actorId": "aaaaaaaa-0000-4000-8000-000000000001",
+          "actorOrgId": "00000000-0000-4000-8000-000000000001",
+          "actorRole": "maintainer",
+          "command": "recordVerificationPass",
+          "expectedOutcome": "Unauthorized",
+          "idempotencyKey": "meta-5",
+          "input": {
+            "evidenceDigest": "forged",
+            "expectedVersion": 3,
+            "id": "10000000-0000-4000-8000-000000000001"
+          },
+          "stepName": "maintainer-cannot-forge-verifier"
+        },
+        {
+          "actorId": "aaaaaaaa-0000-4000-8000-000000000002",
+          "actorOrgId": "00000000-0000-4000-8000-000000000001",
+          "actorRole": "verifier",
+          "command": "recordVerificationPass",
+          "expectedOutcome": "Committed",
+          "idempotencyKey": "meta-6",
+          "input": {
+            "evidenceDigest": "ev_digest_2",
+            "expectedVersion": 3,
+            "id": "10000000-0000-4000-8000-000000000001"
+          },
+          "stepName": "verifier-pass-2"
+        },
+        {
+          "actorId": "aaaaaaaa-0000-4000-8000-000000000001",
+          "actorOrgId": "00000000-0000-4000-8000-000000000001",
+          "actorRole": "maintainer",
+          "command": "buildPackage",
+          "expectedOutcome": "Committed",
+          "idempotencyKey": "meta-7",
+          "input": {
+            "expectedVersion": 4,
+            "id": "10000000-0000-4000-8000-000000000001",
+            "packageDigest": "pkg_digest_v1"
+          },
+          "stepName": "build-package"
+        },
+        {
+          "actorId": "aaaaaaaa-0000-4000-8000-000000000003",
+          "actorOrgId": "00000000-0000-4000-8000-000000000001",
+          "actorRole": "release_bot",
+          "command": "grantRelease",
+          "expectedOutcome": "Committed",
+          "idempotencyKey": "meta-8",
+          "input": {
+            "expectedVersion": 5,
+            "id": "10000000-0000-4000-8000-000000000001"
+          },
+          "stepName": "grant-release"
+        },
+        {
+          "actorId": "aaaaaaaa-0000-4000-8000-000000000001",
+          "actorOrgId": "00000000-0000-4000-8000-000000000001",
+          "actorRole": "maintainer",
+          "command": "editSource",
+          "expectedOutcome": "Committed",
+          "idempotencyKey": "meta-9",
+          "input": {
+            "expectedVersion": 6,
+            "id": "10000000-0000-4000-8000-000000000001",
+            "newSourceDigest": "src_digest_v2"
+          },
+          "stepName": "edit-source-revokes-release"
+        }
+      ],
+      "tags": [
+        "meta-release",
+        "adversarial",
+        "lifecycle"
+      ]
+    }
+  ],
+  "outcomePrecedence": [
+    "Unauthorized",
+    "IdempotencyConflict",
+    "IdempotencyReplay",
+    "NotFound",
+    "VersionConflict",
+    "InvalidTransition",
+    "ConstraintViolation",
+    "Committed"
+  ],
+  "sourceDigest": "31621795aa27d8724f7165588dfb1f03d56a2f5c81cd1b6622640ed42f1eb043"
+}

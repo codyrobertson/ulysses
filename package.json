@@ -1,0 +1,23 @@
+{
+  "name": "ulysses-monorepo",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "verify:all": "tsx scripts/verify-all.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.11",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.4"
+  },
+  "dependencies": {
+    "@informalsystems/quint": "^0.34.0",
+    "effect": "^3.14.0",
+    "pg": "^8.13.3"
+  }
+}

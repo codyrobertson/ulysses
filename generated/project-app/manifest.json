@@ -1,0 +1,14 @@
+{
+  "domainName": "ProjectApp",
+  "domainVersion": "2.0.0",
+  "sourceDigest": "f057703c53fe152ef6282a563e6f254cd5d69d4d250969cf3ab33ef98719390d",
+  "artifactDigest": "6e2c75602112d06617085e777499409e9af7770764965eac5c3c4d5e3d5e2142",
+  "individualDigests": {
+    "alloyAls": "f40602c3d219ea52f71c44ad5fc12b277139eed7033ee7bfcbdec0f3e1838609",
+    "quintQnt": "7f290bfa0c5fb5031e4ae6994bdb9dad1636dc12241109fa15c7e8e10ea8829d",
+    "effectContractsTs": "9a85364a0899a55369b4857fe47eb3ccdb61931acffa74b06ba64c44d164aa7f",
+    "postgresSql": "b13ef203fea10b90b0832ce74460f802c561be5cc368911f87d0ae7b58928da9",
+    "httpContractsTs": "24c3580ac212042ab2c1b4bdcfaf637b2c364a9908d35b94b4b1add6d17baeeb",
+    "qaArtifactsJson": "4d619805096453e1bd77611575100fef9845db09375455013ed431db67a85f14"
+  }
+}

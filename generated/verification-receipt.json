@@ -1,0 +1,131 @@
+{
+  "generatedAt": "2026-11-26T19:08:05.622Z",
+  "projectApp": {
+    "sourceDigest": "f057703c53fe152ef6282a563e6f254cd5d69d4d250969cf3ab33ef98719390d",
+    "artifactDigest": "6e2c75602112d06617085e777499409e9af7770764965eac5c3c4d5e3d5e2142",
+    "obligationsCount": 30,
+    "matrixCasesPassed": 27,
+    "alloyOutput": [
+      "00. check OwnerBelongsToOrganization     0       UNSAT",
+      "01. check TenantIsolation          0       UNSAT",
+      "02. run   NonVacuityWitness        0\b\b\b\b\b    1/1     SAT"
+    ],
+    "quintSummary": [
+      "[ok] No violation found (1279ms at 156 traces/second).",
+      "Checked invariants: allInvariants",
+      "Trace length statistics: max=11, min=11, average=11.00",
+      "You may increase --max-samples and --max-steps.",
+      "Use --verbosity to produce more (or less) output."
+    ],
+    "replayedTraces": 10,
+    "replayedSteps": 100,
+    "journeys": [
+      {
+        "journeyName": "AdversarialPrecedenceAndIsolation",
+        "passed": true,
+        "stepsExecuted": 9,
+        "failures": []
+      },
+      {
+        "journeyName": "HappyPathProjectLifecycle",
+        "passed": true,
+        "stepsExecuted": 4,
+        "failures": []
+      }
+    ],
+    "outcomeCoverage": [
+      {
+        "command": "activateProject",
+        "coveredOutcomes": [
+          "Unauthorized",
+          "Committed",
+          "IdempotencyReplay",
+          "IdempotencyConflict",
+          "NotFound",
+          "VersionConflict",
+          "InvalidTransition"
+        ],
+        "missingOutcomes": []
+      },
+      {
+        "command": "archiveProject",
+        "coveredOutcomes": [
+          "Unauthorized",
+          "Committed",
+          "IdempotencyReplay",
+          "IdempotencyConflict",
+          "NotFound",
+          "VersionConflict",
+          "InvalidTransition",
+          "ConstraintViolation"
+        ],
+        "missingOutcomes": []
+      },
+      {
+        "command": "completeProject",
+        "coveredOutcomes": [
+          "Unauthorized",
+          "Committed",
+          "IdempotencyReplay",
+          "IdempotencyConflict",
+          "NotFound",
+          "VersionConflict",
+          "InvalidTransition"
+        ],
+        "missingOutcomes": []
+      },
+      {
+        "command": "createProject",
+        "coveredOutcomes": [
+          "Unauthorized",
+          "Committed",
+          "IdempotencyReplay",
+          "IdempotencyConflict",
+          "ConstraintViolation"
+        ],
+        "missingOutcomes": []
+      }
+    ]
+  },
+  "ulyssesRelease": {
+    "sourceDigest": "31621795aa27d8724f7165588dfb1f03d56a2f5c81cd1b6622640ed42f1eb043",
+    "artifactDigest": "158f39dc5f10aec06354da6f838425fddfbee67df8f00e854b8eead267b0d7e5",
+    "evidenceDigest": "ed8ff98542adc3f01d04ad8ba9b5f5e4f757613254a09a2b3713c01523efc1ff",
+    "packageDigest": "ba988d2c4b2393ec72a37791eab936fcb20fa447dc4f2bf8f8995de6327ceeb8",
+    "obligationsCount": 35,
+    "alloyOutput": [
+      "00. check PipelineBoundToTenantRevision     0       UNSAT",
+      "01. run   NonVacuityWitness        0\b\b\b\b\b    1/1     SAT"
+    ],
+    "quintSummary": [
+      "[ok] No violation found (2774ms at 180 traces/second).",
+      "Checked invariants: allInvariants",
+      "Trace length statistics: max=13, min=13, average=13.00",
+      "You may increase --max-samples and --max-steps.",
+      "Use --verbosity to produce more (or less) output."
+    ],
+    "replayedTraces": 10,
+    "replayedSteps": 120,
+    "journeys": [
+      {
+        "journeyName": "MetaReleaseInvalidationAndGrant",
+        "passed": true,
+        "stepsExecuted": 9,
+        "failures": []
+      }
+    ],
+    "releaseDecision": {
+      "eligible": true,
+      "checks": {
+        "currentSourceToArtifact": true,
+        "completeEvidence": true,
+        "passingEvidence": true,
+        "boundEvidence": true,
+        "packageMatchesChain": true
+      },
+      "missingObligations": [],
+      "failedObligations": [],
+      "unboundObligations": []
+    }
+  }
+}

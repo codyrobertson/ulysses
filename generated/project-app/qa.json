@@ -1,0 +1,280 @@
+{
+  "commandMatrix": [
+    {
+      "command": "activateProject",
+      "expectedOutcomesToExercise": [
+        "Unauthorized",
+        "IdempotencyConflict",
+        "IdempotencyReplay",
+        "NotFound",
+        "VersionConflict",
+        "InvalidTransition",
+        "Committed"
+      ],
+      "mode": "mutate",
+      "targetEntity": "Project"
+    },
+    {
+      "command": "archiveProject",
+      "expectedOutcomesToExercise": [
+        "Unauthorized",
+        "IdempotencyConflict",
+        "IdempotencyReplay",
+        "NotFound",
+        "VersionConflict",
+        "InvalidTransition",
+        "ConstraintViolation",
+        "Committed"
+      ],
+      "mode": "mutate",
+      "targetEntity": "Project"
+    },
+    {
+      "command": "completeProject",
+      "expectedOutcomesToExercise": [
+        "Unauthorized",
+        "IdempotencyConflict",
+        "IdempotencyReplay",
+        "NotFound",
+        "VersionConflict",
+        "InvalidTransition",
+        "Committed"
+      ],
+      "mode": "mutate",
+      "targetEntity": "Project"
+    },
+    {
+      "command": "createProject",
+      "expectedOutcomesToExercise": [
+        "Unauthorized",
+        "IdempotencyConflict",
+        "IdempotencyReplay",
+        "ConstraintViolation",
+        "Committed"
+      ],
+      "mode": "create",
+      "targetEntity": "Project"
+    }
+  ],
+  "domainName": "ProjectApp",
+  "domainVersion": "2.0.0",
+  "journeys": [
+    {
+      "description": "Exercises every rejection tier: non-member constraint, cross-tenant authorization, idempotency replay/conflict, stale version, missing entity, and terminal transition.",
+      "kind": "Journey",
+      "name": "AdversarialPrecedenceAndIsolation",
+      "steps": [
+        {
+          "actorId": "11111111-1111-4111-8111-111111111111",
+          "actorOrgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "actorRole": "owner",
+          "command": "createProject",
+          "expectedOutcome": "ConstraintViolation",
+          "idempotencyKey": "j-adv-1",
+          "input": {
+            "id": "33333333-3333-4333-8333-333333333333",
+            "name": "Forbidden Owner",
+            "orgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            "ownerId": "99999999-9999-4999-8999-999999999999"
+          },
+          "stepName": "reject-non-member-owner"
+        },
+        {
+          "actorId": "11111111-1111-4111-8111-111111111111",
+          "actorOrgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "actorRole": "owner",
+          "command": "createProject",
+          "expectedOutcome": "Committed",
+          "idempotencyKey": "j-adv-2",
+          "input": {
+            "id": "44444444-4444-4444-8444-444444444444",
+            "name": "Tenant Protected",
+            "orgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            "ownerId": "11111111-1111-4111-8111-111111111111"
+          },
+          "stepName": "create-valid"
+        },
+        {
+          "actorId": "11111111-1111-4111-8111-111111111111",
+          "actorOrgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "actorRole": "owner",
+          "command": "createProject",
+          "expectedOutcome": "IdempotencyReplay",
+          "idempotencyKey": "j-adv-2",
+          "input": {
+            "id": "44444444-4444-4444-8444-444444444444",
+            "name": "Tenant Protected",
+            "orgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            "ownerId": "11111111-1111-4111-8111-111111111111"
+          },
+          "stepName": "idempotent-exact-replay"
+        },
+        {
+          "actorId": "11111111-1111-4111-8111-111111111111",
+          "actorOrgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "actorRole": "owner",
+          "command": "createProject",
+          "expectedOutcome": "IdempotencyConflict",
+          "idempotencyKey": "j-adv-2",
+          "input": {
+            "id": "44444444-4444-4444-8444-444444444444",
+            "name": "Tampered Payload",
+            "orgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            "ownerId": "11111111-1111-4111-8111-111111111111"
+          },
+          "stepName": "idempotent-payload-conflict"
+        },
+        {
+          "actorId": "55555555-5555-4555-8555-555555555555",
+          "actorOrgId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          "actorRole": "owner",
+          "command": "activateProject",
+          "expectedOutcome": "Unauthorized",
+          "idempotencyKey": "j-adv-3",
+          "input": {
+            "expectedVersion": 1,
+            "id": "44444444-4444-4444-8444-444444444444"
+          },
+          "stepName": "reject-cross-tenant-actor"
+        },
+        {
+          "actorId": "11111111-1111-4111-8111-111111111111",
+          "actorOrgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "actorRole": "owner",
+          "command": "activateProject",
+          "expectedOutcome": "NotFound",
+          "idempotencyKey": "j-adv-4",
+          "input": {
+            "expectedVersion": 1,
+            "id": "77777777-7777-4777-8777-777777777777"
+          },
+          "stepName": "reject-not-found"
+        },
+        {
+          "actorId": "11111111-1111-4111-8111-111111111111",
+          "actorOrgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "actorRole": "owner",
+          "command": "activateProject",
+          "expectedOutcome": "VersionConflict",
+          "idempotencyKey": "j-adv-5",
+          "input": {
+            "expectedVersion": 99,
+            "id": "44444444-4444-4444-8444-444444444444"
+          },
+          "stepName": "reject-stale-version"
+        },
+        {
+          "actorId": "11111111-1111-4111-8111-111111111111",
+          "actorOrgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "actorRole": "owner",
+          "command": "archiveProject",
+          "expectedOutcome": "Committed",
+          "idempotencyKey": "j-adv-6",
+          "input": {
+            "archivedAt": "2026-11-26T12:05:00Z",
+            "expectedVersion": 1,
+            "id": "44444444-4444-4444-8444-444444444444"
+          },
+          "stepName": "archive-from-draft"
+        },
+        {
+          "actorId": "11111111-1111-4111-8111-111111111111",
+          "actorOrgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "actorRole": "owner",
+          "command": "activateProject",
+          "expectedOutcome": "InvalidTransition",
+          "idempotencyKey": "j-adv-7",
+          "input": {
+            "expectedVersion": 2,
+            "id": "44444444-4444-4444-8444-444444444444"
+          },
+          "stepName": "reject-transition-from-archived"
+        }
+      ],
+      "tags": [
+        "adversarial",
+        "tenant-isolation",
+        "concurrency",
+        "idempotency",
+        "lifecycle"
+      ]
+    },
+    {
+      "description": "Owner creates, activates, completes, and archives a project cleanly.",
+      "kind": "Journey",
+      "name": "HappyPathProjectLifecycle",
+      "steps": [
+        {
+          "actorId": "11111111-1111-4111-8111-111111111111",
+          "actorOrgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "actorRole": "owner",
+          "command": "createProject",
+          "expectedOutcome": "Committed",
+          "idempotencyKey": "j-happy-1",
+          "input": {
+            "id": "22222222-2222-4222-8222-222222222222",
+            "name": "Ulysses Core",
+            "orgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            "ownerId": "11111111-1111-4111-8111-111111111111"
+          },
+          "stepName": "create-draft"
+        },
+        {
+          "actorId": "11111111-1111-4111-8111-111111111111",
+          "actorOrgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "actorRole": "owner",
+          "command": "activateProject",
+          "expectedOutcome": "Committed",
+          "idempotencyKey": "j-happy-2",
+          "input": {
+            "expectedVersion": 1,
+            "id": "22222222-2222-4222-8222-222222222222"
+          },
+          "stepName": "activate-project"
+        },
+        {
+          "actorId": "11111111-1111-4111-8111-111111111111",
+          "actorOrgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "actorRole": "admin",
+          "command": "completeProject",
+          "expectedOutcome": "Committed",
+          "idempotencyKey": "j-happy-3",
+          "input": {
+            "expectedVersion": 2,
+            "id": "22222222-2222-4222-8222-222222222222"
+          },
+          "stepName": "complete-project"
+        },
+        {
+          "actorId": "11111111-1111-4111-8111-111111111111",
+          "actorOrgId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "actorRole": "owner",
+          "command": "archiveProject",
+          "expectedOutcome": "Committed",
+          "idempotencyKey": "j-happy-4",
+          "input": {
+            "archivedAt": "2026-11-26T12:00:00Z",
+            "expectedVersion": 3,
+            "id": "22222222-2222-4222-8222-222222222222"
+          },
+          "stepName": "archive-project"
+        }
+      ],
+      "tags": [
+        "happy-path",
+        "lifecycle"
+      ]
+    }
+  ],
+  "outcomePrecedence": [
+    "Unauthorized",
+    "IdempotencyConflict",
+    "IdempotencyReplay",
+    "NotFound",
+    "VersionConflict",
+    "InvalidTransition",
+    "ConstraintViolation",
+    "Committed"
+  ],
+  "sourceDigest": "f057703c53fe152ef6282a563e6f254cd5d69d4d250969cf3ab33ef98719390d"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@ulysses/attestation",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ulysses/spec": "workspace:*",
+    "@ulysses/kernel": "workspace:*"
+  },
+  "devDependencies": {
+    "@ulysses/compiler": "workspace:*",
+    "@ulysses/domain-project-app": "workspace:*",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.4"
+  }
+}

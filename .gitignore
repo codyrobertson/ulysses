@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.tools/
+*.log
+.DS_Store
+generated/*/alloy_live/
+generated/*/alloy_out/
+generated/*/alloy_broken/
+generated/*/alloy_receipt/
+generated/*/traces/
+generated/*/traces_receipt/
+generated/*/broken_model.als

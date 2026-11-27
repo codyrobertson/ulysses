@@ -1,0 +1,6 @@
+packages:
+  - "packages/*"
+  - "domains/*"
+onlyBuiltDependencies:
+  - esbuild
+  - protobufjs

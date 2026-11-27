@@ -1,0 +1,14 @@
+{
+  "domainName": "UlyssesRelease",
+  "domainVersion": "1.0.0",
+  "sourceDigest": "31621795aa27d8724f7165588dfb1f03d56a2f5c81cd1b6622640ed42f1eb043",
+  "artifactDigest": "158f39dc5f10aec06354da6f838425fddfbee67df8f00e854b8eead267b0d7e5",
+  "individualDigests": {
+    "alloyAls": "5368e873384a4c37059410c10839bca80da1e2a06d9dc4870909632f9eb1fa52",
+    "quintQnt": "3be8ccf36ca15101e0236e366ff5e258e4e77d8918bb293fa4c93af9d2cc3697",
+    "effectContractsTs": "e552a4ed94f35e4b3e50ee18de337769d1a3e0b6108b6e95b9989546cdf4f9ae",
+    "postgresSql": "d745067b2a5bd2130e386fea746f53d515fa19f5520ad7ea48f748984141ef80",
+    "httpContractsTs": "527edfdf6ad00e66179d91cf1631d83f5f8e2ad236cc1159a52cf74762d236b5",
+    "qaArtifactsJson": "63bec55bca964c5593c3e5e39c318610f89f67dba9484e2576ec9af358fe481e"
+  }
+}
